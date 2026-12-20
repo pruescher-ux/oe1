@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ö1 Themen-Archiv</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ö1 Monitor">
+  <meta name="theme-color" content="#c62828">
+  <link rel="alternate" type="application/rss+xml" title="Ö1 Themen RSS" href="feed.xml">
+  <style>
+
+      :root {
+        --primary: #c62828;
+        --primary-light: #ffcdd2;
+        --primary-hover: #b71c1c;
+        --bg: #f7f8fa;
+        --card-bg: #ffffff;
+        --text: #1f2937;
+        --text-muted: #6b7280;
+        --border: #e5e7eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 0;
+        line-height: 1.55;
+      }
+      header {
+        background: #ffffff;
+        border-bottom: 2px solid var(--primary);
+        padding: 20px 20px 14px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      }
+      .header-content {
+        max-width: 950px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .header-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .brand-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        flex-shrink: 0;
+      }
+      h1 { margin: 0; font-size: 1.5rem; color: var(--primary); font-weight: 700; }
+      .header-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .search-box {
+        padding: 7px 14px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        font-size: 0.88rem;
+        width: 220px;
+        outline: none;
+        transition: border 0.15s ease;
+      }
+      .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(198,40,40,0.15); }
+      .nav-badge, .rss-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav-badge {
+        background: #374151;
+        color: #ffffff;
+      }
+      .nav-badge:hover { background: #1f2937; }
+      .rss-badge {
+        background: #f57c00;
+        color: #ffffff;
+      }
+      .rss-badge:hover { background: #e65100; }
+      .controls-bar {
+        max-width: 950px;
+        margin: 14px auto 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .filter-group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .group-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+        margin-right: 4px;
+        min-width: 65px;
+      }
+      .pill {
+        background: #f3f4f6;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 4px 11px;
+        font-size: 0.82rem;
+        cursor: pointer;
+        color: #4b5563;
+        user-select: none;
+        transition: all 0.15s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-family: inherit;
+      }
+      .pill:hover { background: #e5e7eb; }
+      .pill.active {
+        background: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary);
+        font-weight: 600;
+      }
+      .month-pill.active {
+        background: #2563eb;
+        border-color: #2563eb;
+      }
+      .toggle-older-pill.active {
+        background: #0f766e;
+        border-color: #0f766e;
+        color: #ffffff;
+      }
+      .show-pills, .month-pills {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .filter-select {
+        padding: 6px 32px 6px 12px;
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: var(--text);
+        background-color: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        outline: none;
+        appearance: none;
+        -webkit-appearance: none;
+        cursor: pointer;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236b7280'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 8px center;
+        background-size: 18px;
+      }
+      .filter-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(198,40,40,0.15);
+      }
+      .show-select-wrapper {
+        display: none;
+        position: relative;
+        flex: 1;
+        max-width: 340px;
+      }
+      .show-select {
+        width: 100%;
+      }
+      .stats-bar {
+        max-width: 950px;
+        margin: 14px auto 0;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .expand-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .text-btn {
+        background: none;
+        border: none;
+        color: var(--primary);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 2px 4px;
+        text-decoration: underline;
+        font-family: inherit;
+      }
+      .text-btn:hover { color: var(--primary-hover); }
+      .sep { color: #d1d5db; font-size: 0.75rem; }
+      main {
+        max-width: 950px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      .archive-overview {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px 20px;
+        margin-bottom: 28px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      }
+      .archive-overview-title {
+        margin: 0 0 4px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #111827;
+      }
+      .archive-overview-sub {
+        margin: 0 0 14px;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+      .year-heading {
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--text-muted);
+        margin: 14px 0 8px;
+      }
+      .year-heading:first-of-type { margin-top: 6px; }
+      .months-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 10px;
+      }
+      .month-card {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 14px;
+        background: #f9fafb;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--text);
+        transition: all 0.15s ease;
+      }
+      .month-card:hover {
+        border-color: var(--primary);
+        background: #fff5f5;
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+      }
+      .month-card-title {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #111827;
+      }
+      .month-card-meta {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+      }
+      .status-tag {
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        white-space: nowrap;
+      }
+      .status-archived {
+        background: #e5e7eb;
+        color: #374151;
+      }
+      .status-mixed {
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+      .status-current {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .month-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding: 10px 14px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+      .month-nav-link {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--primary);
+        text-decoration: none;
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+      .month-nav-link:hover { background: #fef2f2; }
+      .month-nav-disabled {
+        font-size: 0.85rem;
+        color: #9ca3af;
+        padding: 4px 8px;
+      }
+      .day-section { margin-bottom: 36px; }
+      .day-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #d1d5db;
+        color: #111827;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .broadcast-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        transition: box-shadow 0.2s ease;
+      }
+      .broadcast-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+      .card-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+        flex-wrap: wrap;
+      }
+      .show-badge {
+        background: var(--primary-light);
+        color: #991b1b;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .broadcast-time {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+      }
+      .broadcast-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin: 4px 0 10px;
+        color: #111827;
+        line-height: 1.35;
+      }
+      .topics-list {
+        background: #f9fafb;
+        border-left: 3px solid var(--primary);
+        padding: 10px 14px 10px 24px;
+        margin: 12px 0;
+        border-radius: 0 6px 6px 0;
+      }
+      .topics-list strong {
+        display: block;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--primary);
+        margin-bottom: 6px;
+        margin-left: -10px;
+      }
+      .topics-list ul { margin: 0; padding-left: 0; list-style: none; }
+      .topics-list li {
+        font-size: 0.94rem;
+        margin-bottom: 6px;
+        position: relative;
+        padding-left: 14px;
+        color: #1f2937;
+      }
+      .topics-list li::before {
+        content: "•";
+        color: var(--primary);
+        font-weight: bold;
+        position: absolute;
+        left: 0;
+      }
+      .contributors {
+        font-size: 0.88rem;
+        color: #374151;
+        margin: 8px 0;
+        padding: 6px 12px;
+        background: #f3f4f6;
+        border-radius: 4px;
+      }
+      .description-text {
+        font-size: 0.92rem;
+        color: #4b5563;
+        margin-top: 8px;
+        line-height: 1.5;
+      }
+      .card-footer {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid #f3f4f6;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .oe1-link {
+        font-size: 0.84rem;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .oe1-link:hover { text-decoration: underline; }
+      .broadcast-details { margin-top: 8px; }
+      .details-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--primary);
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        border-radius: 6px;
+        padding: 5px 12px;
+        user-select: none;
+        transition: all 0.15s ease;
+        list-style: none;
+      }
+      .details-toggle::-webkit-details-marker,
+      .details-toggle::marker { display: none; }
+      .details-toggle:hover { background: #fee2e2; border-color: #f87171; }
+      .broadcast-details[open] .details-toggle {
+        background: #f3f4f6;
+        border-color: #d1d5db;
+        color: #4b5563;
+        margin-bottom: 12px;
+      }
+      .broadcast-details .toggle-label-open { display: none; }
+      .broadcast-details .toggle-label-closed { display: inline-flex; align-items: center; gap: 6px; }
+      .broadcast-details[open] .toggle-label-open { display: inline-flex; align-items: center; gap: 6px; }
+      .broadcast-details[open] .toggle-label-closed { display: none; }
+      .details-body { animation: fadeIn 0.15s ease-in-out; }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .no-results, .loading-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: var(--text-muted);
+        font-size: 1rem;
+      }
+      .no-results { display: none; }
+      footer {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        border-top: 1px solid var(--border);
+        background: #ffffff;
+      }
+      footer a { color: var(--primary); text-decoration: none; }
+      @media (max-width: 768px) {
+        header { padding: 12px 14px 10px; }
+        .brand-icon { width: 34px; height: 34px; }
+        h1 { font-size: 1.2rem; }
+        .header-sub { display: none; }
+        .header-content { gap: 8px; }
+        .header-actions { width: 100%; display: flex; gap: 6px; }
+        .search-box { flex: 1; min-width: 0; width: 100%; }
+        .nav-badge, .rss-badge { padding: 7px 10px; font-size: 0.78rem; flex-shrink: 0; }
+        .controls-bar { margin-top: 10px; gap: 8px; }
+        .show-filter-group { flex-wrap: nowrap; }
+        .show-pills { display: none !important; }
+        .show-select-wrapper { display: block !important; max-width: none; }
+        .month-pills { display: none !important; }
+        .broadcast-card { padding: 14px 14px; }
+        .broadcast-title { font-size: 1.05rem; }
+        .months-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="header-brand">
+        <img src="apple-touch-icon.png" class="brand-icon" alt="Ö1 Logo">
+        <div>
+          <h1>Ö1 Themen-Archiv</h1>
+          <div class="header-sub">Dauerhaft gesicherte Sendungsbeiträge (638 Einträge in 3 Monaten)</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Im Archiv suchen..." oninput="onSearchInput()">
+        <a href="index.html" class="nav-badge" title="Zur aktuellen 30-Tage-Übersicht">← Aktuell</a>
+        <a href="feed.xml" class="rss-badge" target="_blank" title="In RSS-Reader abonnieren">RSS-Feed</a>
+      </div>
+    </div>
+    <div class="controls-bar">
+      <div class="filter-group">
+        <span class="group-label">Monat:</span>
+        <select id="monthSelect" class="filter-select" onchange="setMonthFilter(this.value)" aria-label="Monat filtern">
+          <option value="all">📅 Alle Monate (638)</option>
+          <option value="2026-12">Dezember 2026 (167)</option>
+          <option value="2026-11">November 2026 (269)</option>
+          <option value="2026-10">Oktober 2026 (202)</option>
+        </select>
+        <button type="button" id="olderOnlyBtn" class="pill toggle-older-pill" onclick="toggleOlderOnly()" title="Nur Sendungen anzeigen, die älter als 30 Tage sind">Nur &gt; 30 Tage (390)</button>
+        <div class="month-pills">
+          <button type="button" class="pill month-pill" data-month="2026-12" onclick="setMonthFilter(this.dataset.month)">Dezember 2026</button>
+          <button type="button" class="pill month-pill" data-month="2026-11" onclick="setMonthFilter(this.dataset.month)">November 2026</button>
+          <button type="button" class="pill month-pill" data-month="2026-10" onclick="setMonthFilter(this.dataset.month)">Oktober 2026</button>
+        </div>
+      </div>
+      <div class="filter-group show-filter-group">
+        <span class="group-label">Sendung:</span>
+        <div id="showPills" class="show-pills">
+          <button type="button" class="pill show-pill active" data-show="all">Alle Sendungen</button>
+        </div>
+        <div class="show-select-wrapper">
+          <select id="showSelect" class="filter-select show-select" onchange="setShowFilter(this.value)" aria-label="Sendung auswählen">
+            <option value="all">📻 Alle Sendungen</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <span id="counterText">Lade Archiv...</span>
+      <div class="expand-actions">
+        <button type="button" class="text-btn" onclick="toggleAllDetails(true)">Alle aufklappen</button>
+        <span class="sep">•</span>
+        <button type="button" class="text-btn" onclick="toggleAllDetails(false)">Alle zuklappen</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="archive-overview" aria-label="Monats-Unterseiten">
+      <h2 class="archive-overview-title">📚 Monats-Unterseiten</h2>
+      <p class="archive-overview-sub">Jeder Monat hat zusätzlich eine eigene, direkt verlinkbare Seite. Darunter kannst du das gesamte Archiv durchsuchen und filtern.</p>
+      <div class="year-heading">2026</div>
+      <div class="months-grid">
+        <a class="month-card" href="archiv/2026-12.html">
+          <span class="month-card-title">Dezember 2026</span>
+          <span class="month-card-meta"><span>167 Beiträge</span><span class="status-tag status-current">≤ 30 Tage</span></span>
+        </a>
+        <a class="month-card" href="archiv/2026-11.html">
+          <span class="month-card-title">November 2026</span>
+          <span class="month-card-meta"><span>269 Beiträge</span><span class="status-tag status-mixed">Teils > 30 T.</span></span>
+        </a>
+        <a class="month-card" href="archiv/2026-10.html">
+          <span class="month-card-title">Oktober 2026</span>
+          <span class="month-card-meta"><span>202 Beiträge</span><span class="status-tag status-archived">Archiviert</span></span>
+        </a>
+      </div>
+    </section>
+    <div id="loadingState" class="loading-state">Lade Archiv-Einträge...</div>
+    <div id="noResults" class="no-results">Keine passenden Sendungen für diese Auswahl gefunden.</div>
+    <div id="resultsContainer"></div>
+  </main>
+  <footer>
+    <p>Aktualisiert: 20.12.2026 um 20:18 Uhr (UTC)</p>
+    <p><a href="index.html">Aktuelle 30-Tage-Übersicht</a> • Datenquelle: <a href="https://oe1.orf.at" target="_blank">Österreich 1 / ORF Audio-API</a></p>
+  </footer>
+
+  <script>
+    const ARCHIVE_INDEX = {"updated_utc": "20.12.2026 um 20:18", "today_date": "2026-12-20", "cutoff_date": "2026-11-21", "cutoff_days": 30, "total_items": 638, "total_archived": 390, "shows": ["#doublecheck - das Ö1 Medienmagazin", "Ambiente - von der Kunst des Reisens", "Diagonal", "Diagonal Stellt Vor", "Diagonal Stellt vor", "Digital.Leben", "Dimensionen", "Europa-Journal", "Ex libris", "Gedanken", "Gedanken für den Tag", "Im Fokus - Religion und Ethik", "Journal-Panorama", "Journal-Panorama - Klartext", "Kontext", "Moment", "Passagen", "Punkt eins", "Radiogeschichten", "Radiokolleg", "Science Arena", "doublecheck - das Ö1 Medienmagazin", "matrix - computer & neue medien", "Ö1 Essay"], "months": [{"month": "2026-12", "label": "Dezember 2026", "year": 2026, "count": 167, "archived_count": 0, "file": "archive/2026-12.json", "page": "archiv/2026-12.html", "date_from": "2026-12-01", "date_to": "2026-12-20", "is_fully_archived": false, "is_current_only": true}, {"month": "2026-11", "label": "November 2026", "year": 2026, "count": 269, "archived_count": 188, "file": "archive/2026-11.json", "page": "archiv/2026-11.html", "date_from": "2026-11-01", "date_to": "2026-11-30", "is_fully_archived": false, "is_current_only": false}, {"month": "2026-10", "label": "Oktober 2026", "year": 2026, "count": 202, "archived_count": 202, "file": "archive/2026-10.json", "page": "archiv/2026-10.html", "date_from": "2026-10-06", "date_to": "2026-10-31", "is_fully_archived": true, "is_current_only": false}]};
+    const GERMAN_DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+    const GERMAN_MONTHS = ['', 'Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+
+    const monthCache = {};
+    let currentMonth = 'all';
+    let currentShow = 'all';
+    let olderOnly = false;
+    let searchTimer = null;
+    let renderToken = 0;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatGermanDateKey(dateKey) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey || '')) return dateKey || 'Unbekannt';
+      const parts = dateKey.split('-').map(Number);
+      const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+      const dayName = GERMAN_DAYS[dt.getUTCDay()];
+      const dayStr = String(parts[2]).padStart(2, '0');
+      const monthName = GERMAN_MONTHS[parts[1]];
+      return `${dayName}, ${dayStr}. ${monthName} ${parts[0]}`;
+    }
+
+    async function fetchMonthData(monthKey) {
+      if (monthCache[monthKey]) return monthCache[monthKey];
+      const meta = ARCHIVE_INDEX.months.find(m => m.month === monthKey);
+      if (!meta) return [];
+      const resp = await fetch(meta.file);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      monthCache[monthKey] = data;
+      return data;
+    }
+
+    async function loadMonthsForCurrentFilter() {
+      const targetMonths = (currentMonth === 'all')
+        ? ARCHIVE_INDEX.months.map(m => m.month)
+        : [currentMonth];
+      const results = await Promise.all(targetMonths.map(mk => fetchMonthData(mk)));
+      return results.flat();
+    }
+
+    function updateShowControls(records) {
+      const counts = {};
+      records.forEach(r => {
+        if (r.show_name) counts[r.show_name] = (counts[r.show_name] || 0) + 1;
+      });
+      const shows = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'de'));
+
+      if (currentShow !== 'all' && !counts[currentShow]) {
+        currentShow = 'all';
+      }
+
+      const pillsEl = document.getElementById('showPills');
+      pillsEl.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'pill show-pill' + (currentShow === 'all' ? ' active' : '');
+      allBtn.textContent = 'Alle Sendungen';
+      allBtn.addEventListener('click', () => setShowFilter('all'));
+      pillsEl.appendChild(allBtn);
+
+      shows.forEach(s => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill show-pill' + (currentShow === s ? ' active' : '');
+        btn.textContent = s;
+        btn.addEventListener('click', () => setShowFilter(s));
+        pillsEl.appendChild(btn);
+      });
+
+      const selectEl = document.getElementById('showSelect');
+      selectEl.innerHTML = '';
+      const allOpt = document.createElement('option');
+      allOpt.value = 'all';
+      allOpt.textContent = `📻 Alle Sendungen (${records.length})`;
+      selectEl.appendChild(allOpt);
+      shows.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = `${s} (${counts[s]})`;
+        selectEl.appendChild(opt);
+      });
+      selectEl.value = currentShow;
+    }
+
+    function syncMonthControls() {
+      const sel = document.getElementById('monthSelect');
+      if (sel && sel.value !== currentMonth) sel.value = currentMonth;
+      document.querySelectorAll('.month-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-month') === currentMonth);
+      });
+      const olderBtn = document.getElementById('olderOnlyBtn');
+      if (olderBtn) olderBtn.classList.toggle('active', olderOnly);
+
+      try {
+        const url = new URL(window.location.href);
+        if (currentMonth === 'all') {
+          url.searchParams.delete('monat');
+        } else {
+          url.searchParams.set('monat', currentMonth);
+        }
+        window.history.replaceState({}, '', url);
+      } catch (e) {}
+    }
+
+    function setMonthFilter(monthKey) {
+      currentMonth = monthKey || 'all';
+      syncMonthControls();
+      renderArchive();
+    }
+
+    function toggleOlderOnly() {
+      olderOnly = !olderOnly;
+      syncMonthControls();
+      renderArchive();
+    }
+
+    function setShowFilter(showName) {
+      currentShow = showName || 'all';
+      renderArchive(true);
+    }
+
+    function onSearchInput() {
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => renderArchive(true), 120);
+    }
+
+    function toggleAllDetails(open) {
+      document.querySelectorAll('#resultsContainer .broadcast-details').forEach(d => {
+        d.open = open;
+      });
+    }
+
+    function buildCardHtml(rec, autoOpen) {
+      const showName = rec.show_name || '';
+      const timeStr = rec.time_str || '';
+      const isArchived = rec.date_key && rec.date_key < ARCHIVE_INDEX.cutoff_date;
+      const topics = Array.isArray(rec.topics) ? rec.topics : [];
+      const metaInfo = Array.isArray(rec.meta_info) ? rec.meta_info : [];
+      const desc = rec.description || '';
+      const link = rec.link || '';
+      const hasDetails = Boolean(topics.length || metaInfo.length || desc || link);
+
+      let out = '<article class="broadcast-card">';
+      out += '<div class="card-meta">';
+      out += `<span class="show-badge">${escapeHtml(showName)}</span>`;
+      if (timeStr) out += `<span class="broadcast-time">🕒 ${escapeHtml(timeStr)}</span>`;
+      if (isArchived) out += '<span class="status-tag status-archived">Archiv</span>';
+      out += '</div>';
+      out += `<h3 class="broadcast-title">${escapeHtml(rec.title || '')}</h3>`;
+
+      if (hasDetails) {
+        out += `<details class="broadcast-details"${autoOpen ? ' open' : ''}>`;
+        out += '<summary class="details-toggle">';
+        out += '<span class="toggle-label-closed"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Details &amp; Themen anzeigen</span>';
+        out += '<span class="toggle-label-open"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>Details verbergen</span>';
+        out += '</summary><div class="details-body">';
+
+        if (topics.length > 1) {
+          out += '<div class="topics-list"><strong>Themen dieser Sendung:</strong><ul>';
+          topics.forEach(t => { out += `<li>${escapeHtml(t)}</li>`; });
+          out += '</ul></div>';
+        } else if (topics.length === 1) {
+          out += `<div class="topics-list"><strong>Thema:</strong><div>${escapeHtml(topics[0])}</div></div>`;
+        }
+
+        metaInfo.forEach(m => {
+          out += `<div class="contributors">👥 ${escapeHtml(m)}</div>`;
+        });
+
+        if (desc) out += `<div class="description-text">${escapeHtml(desc)}</div>`;
+        if (link) {
+          out += `<div class="card-footer"><a href="${escapeHtml(link)}" target="_blank" rel="noopener" class="oe1-link">Zur Sendung auf oe1.ORF.at ↗</a></div>`;
+        }
+        out += '</div></details>';
+      }
+      out += '</article>';
+      return out;
+    }
+
+    async function renderArchive(skipShowRebuild) {
+      const token = ++renderToken;
+      const loadingEl = document.getElementById('loadingState');
+      const noResEl = document.getElementById('noResults');
+      const container = document.getElementById('resultsContainer');
+      const counterEl = document.getElementById('counterText');
+
+      loadingEl.style.display = 'block';
+      noResEl.style.display = 'none';
+
+      try {
+        const allRecords = await loadMonthsForCurrentFilter();
+        if (token !== renderToken) return;
+
+        const baseRecords = olderOnly
+          ? allRecords.filter(r => r.date_key && r.date_key < ARCHIVE_INDEX.cutoff_date)
+          : allRecords;
+
+        if (!skipShowRebuild) {
+          updateShowControls(baseRecords);
+        }
+
+        const searchQuery = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+        const filtered = baseRecords.filter(rec => {
+          if (currentShow !== 'all' && rec.show_name !== currentShow) return false;
+          if (!searchQuery) return true;
+          const haystack = [
+            rec.title || '',
+            (rec.topics || []).join(' '),
+            (rec.meta_info || []).join(' '),
+            rec.description || '',
+          ].join(' ').toLowerCase();
+          return haystack.includes(searchQuery);
+        });
+
+        // Sort newest first across months
+        filtered.sort((a, b) => {
+          const ka = a.pub_date_iso || a.date_key || '';
+          const kb = b.pub_date_iso || b.date_key || '';
+          return kb.localeCompare(ka);
+        });
+
+        loadingEl.style.display = 'none';
+
+        const monthInfo = (currentMonth === 'all')
+          ? 'Alle Monate'
+          : ((ARCHIVE_INDEX.months.find(m => m.month === currentMonth) || {}).label || currentMonth);
+        const showLabel = (currentShow === 'all') ? '' : ` • ${currentShow}`;
+        const ageLabel = olderOnly ? ' • > 30 Tage' : '';
+        counterEl.textContent = `${filtered.length} Beiträge${showLabel}${ageLabel} (${monthInfo})`;
+
+        if (filtered.length === 0) {
+          container.innerHTML = '';
+          noResEl.style.display = 'block';
+          return;
+        }
+
+        // Group by date_key
+        const byDate = {};
+        filtered.forEach(rec => {
+          const dk = rec.date_key || 'Unbekannt';
+          if (!byDate[dk]) byDate[dk] = [];
+          byDate[dk].push(rec);
+        });
+
+        const sortedDates = Object.keys(byDate).sort((a, b) => b.localeCompare(a));
+        const autoOpen = Boolean(searchQuery);
+        let htmlOut = '';
+        sortedDates.forEach(dk => {
+          htmlOut += `<section class="day-section" data-date="${escapeHtml(dk)}">`;
+          htmlOut += `<h2 class="day-title">📅 ${escapeHtml(formatGermanDateKey(dk))}</h2>`;
+          byDate[dk].forEach(rec => { htmlOut += buildCardHtml(rec, autoOpen); });
+          htmlOut += '</section>';
+        });
+        container.innerHTML = htmlOut;
+      } catch (err) {
+        if (token !== renderToken) return;
+        loadingEl.style.display = 'none';
+        container.innerHTML = '<div class="no-results" style="display:block;">Die Archiv-Suche konnte hier nicht direkt geladen werden. Bitte wähle oben eine der Monats-Unterseiten aus.</div>';
+        counterEl.textContent = 'Monats-Unterseiten direkt oben verfügbar';
+      }
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const qMonth = params.get('monat');
+      if (qMonth && ARCHIVE_INDEX.months.some(m => m.month === qMonth)) {
+        currentMonth = qMonth;
+      } else if (ARCHIVE_INDEX.months.length > 12) {
+        // Keep initial load super fast once archive grows past a year
+        currentMonth = ARCHIVE_INDEX.months[0].month;
+      }
+      syncMonthControls();
+      renderArchive();
+    })();
+  </script>
+    
+</body>
+</html>

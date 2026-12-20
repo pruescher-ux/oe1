@@ -35,7 +35,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add feed.xml index.html
+          git add feed.xml index.html archiv.html archiv/ archive/
           if git diff --staged --quiet; then
             echo "Keine neuen Sendungen vorhanden."
           else

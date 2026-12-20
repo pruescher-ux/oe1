@@ -94,6 +94,20 @@
         text-decoration: none;
       }
       .rss-badge:hover { background: #e65100; }
+      .archive-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #374151;
+        color: #ffffff;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .archive-badge:hover { background: #1f2937; }
       .controls-bar {
         max-width: 950px;
         margin: 14px auto 0;
@@ -193,16 +207,18 @@
         .header-actions {
           width: 100%;
           display: flex;
-          gap: 8px;
+          gap: 6px;
         }
         .search-box {
           flex: 1;
+          min-width: 0;
           width: 100%;
         }
-        .rss-badge {
-          padding: 7px 11px;
+        .rss-badge, .archive-badge {
+          padding: 7px 10px;
           font-size: 0.78rem;
           white-space: nowrap;
+          flex-shrink: 0;
         }
         .controls-bar {
           margin-top: 10px;
@@ -472,6 +488,10 @@
       </div>
       <div class="header-actions">
         <input type="text" id="searchInput" class="search-box" placeholder="🔍 Thema / Begriff suchen..." oninput="applyAllFilters()">
+        <a href="archiv.html" class="archive-badge" title="Ältere Sendungen im Archiv durchsuchen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z"/></svg>
+          Archiv
+        </a>
         <a href="feed.xml" class="rss-badge" target="_blank" title="In RSS-Reader abonnieren">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="6.18" cy="17.82" r="2.18"/><path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.46-4.44-9.9-9.9-9.9z"/></svg>
           RSS-Feed
@@ -7945,7 +7965,7 @@
     </section>
   </main>
   <footer>
-    <p>Aktualisiert: 20.12.2026 um 10:40 Uhr (UTC)</p>
+    <p>Aktualisiert: 20.12.2026 um 20:18 Uhr (UTC)</p>
     <p>Datenquelle: <a href="https://oe1.orf.at" target="_blank">Österreich 1 / ORF Audio-API</a></p>
   </footer>
 
