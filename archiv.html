@@ -546,7 +546,7 @@
           <option value="2026-11">November 2026 (269)</option>
           <option value="2026-10">Oktober 2026 (202)</option>
         </select>
-        <button type="button" id="olderOnlyBtn" class="pill toggle-older-pill" onclick="toggleOlderOnly()" title="Nur Sendungen anzeigen, die älter als 30 Tage sind">Nur &gt; 30 Tage (432)</button>
+        <button type="button" id="olderOnlyBtn" class="pill toggle-older-pill" onclick="toggleOlderOnly()" title="Nur Sendungen anzeigen, die älter als 30 Tage sind">Nur &gt; 30 Tage (444)</button>
         <div class="month-pills">
           <button type="button" class="pill month-pill" data-month="2026-12" onclick="setMonthFilter(this.dataset.month)">Dezember 2026</button>
           <button type="button" class="pill month-pill" data-month="2026-11" onclick="setMonthFilter(this.dataset.month)">November 2026</button>
@@ -599,12 +599,12 @@
     <div id="resultsContainer"></div>
   </main>
   <footer>
-    <p>Aktualisiert: 25.12.2026 um 21:53 Uhr (UTC)</p>
+    <p>Aktualisiert: 26.12.2026 um 11:30 Uhr (UTC)</p>
     <p><a href="index.html">Aktuelle 30-Tage-Übersicht</a> • Datenquelle: <a href="https://oe1.orf.at" target="_blank">Österreich 1 / ORF Audio-API</a></p>
   </footer>
 
   <script>
-    const ARCHIVE_INDEX = {"updated_utc": "25.12.2026 um 21:53", "today_date": "2026-12-25", "cutoff_date": "2026-11-26", "cutoff_days": 30, "total_items": 679, "total_archived": 432, "shows": ["#doublecheck - das Ö1 Medienmagazin", "Ambiente - von der Kunst des Reisens", "Diagonal", "Diagonal Stellt Vor", "Diagonal Stellt vor", "Digital.Leben", "Dimensionen", "Europa-Journal", "Ex libris", "Gedanken", "Gedanken für den Tag", "Im Fokus - Religion und Ethik", "Journal-Panorama", "Journal-Panorama - Klartext", "Kontext", "Moment", "Passagen", "Punkt eins", "Radiogeschichten", "Radiokolleg", "Science Arena", "doublecheck - das Ö1 Medienmagazin", "matrix - computer & neue medien", "Ö1 Essay"], "months": [{"month": "2026-12", "label": "Dezember 2026", "year": 2026, "count": 208, "archived_count": 0, "file": "archive/2026-12.json", "page": "archiv/2026-12.html", "date_from": "2026-12-01", "date_to": "2026-12-24", "is_fully_archived": false, "is_current_only": true}, {"month": "2026-11", "label": "November 2026", "year": 2026, "count": 269, "archived_count": 230, "file": "archive/2026-11.json", "page": "archiv/2026-11.html", "date_from": "2026-11-01", "date_to": "2026-11-30", "is_fully_archived": false, "is_current_only": false}, {"month": "2026-10", "label": "Oktober 2026", "year": 2026, "count": 202, "archived_count": 202, "file": "archive/2026-10.json", "page": "archiv/2026-10.html", "date_from": "2026-10-06", "date_to": "2026-10-31", "is_fully_archived": true, "is_current_only": false}]};
+    const ARCHIVE_INDEX = {"updated_utc": "26.12.2026 um 11:30", "today_date": "2026-12-26", "cutoff_date": "2026-11-27", "cutoff_days": 30, "total_items": 679, "total_archived": 444, "shows": ["#doublecheck - das Ö1 Medienmagazin", "Ambiente - von der Kunst des Reisens", "Diagonal", "Diagonal Stellt Vor", "Diagonal Stellt vor", "Digital.Leben", "Dimensionen", "Europa-Journal", "Ex libris", "Gedanken", "Gedanken für den Tag", "Im Fokus - Religion und Ethik", "Journal-Panorama", "Journal-Panorama - Klartext", "Kontext", "Moment", "Passagen", "Punkt eins", "Radiogeschichten", "Radiokolleg", "Science Arena", "doublecheck - das Ö1 Medienmagazin", "matrix - computer & neue medien", "Ö1 Essay"], "months": [{"month": "2026-12", "label": "Dezember 2026", "year": 2026, "count": 208, "archived_count": 0, "file": "archive/2026-12.json", "page": "archiv/2026-12.html", "date_from": "2026-12-01", "date_to": "2026-12-24", "is_fully_archived": false, "is_current_only": true}, {"month": "2026-11", "label": "November 2026", "year": 2026, "count": 269, "archived_count": 242, "file": "archive/2026-11.json", "page": "archiv/2026-11.html", "date_from": "2026-11-01", "date_to": "2026-11-30", "is_fully_archived": false, "is_current_only": false}, {"month": "2026-10", "label": "Oktober 2026", "year": 2026, "count": 202, "archived_count": 202, "file": "archive/2026-10.json", "page": "archiv/2026-10.html", "date_from": "2026-10-06", "date_to": "2026-10-31", "is_fully_archived": true, "is_current_only": false}]};
     const GERMAN_DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
     const GERMAN_MONTHS = ['', 'Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
