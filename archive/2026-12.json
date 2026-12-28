@@ -1,5 +1,157 @@
 [
   {
+    "guid": "oe1-253557",
+    "title": "Ambiente - von der Kunst des Reisens: (Wiederholung von Sonntag 10.05 Uhr)",
+    "show_name": "Ambiente - von der Kunst des Reisens",
+    "topics": [
+      "(Wiederholung von Sonntag 10.05 Uhr)"
+    ],
+    "meta_info": [],
+    "description": "(Wiederholung von Sonntag 10.05 Uhr)",
+    "link": "https://oe1.orf.at/ambiente_wh",
+    "pub_date": "Mon, 28 Dec 2026 23:05:00 +0000",
+    "pub_date_iso": "2026-12-28T23:05:00+00:00",
+    "date_key": "2026-12-28",
+    "time_str": "00:05 – 01:00 Uhr"
+  },
+  {
+    "guid": "oe1-253544",
+    "title": "Radiokolleg: Die Lesekrise (1) \"Superkraft\" Lesen",
+    "show_name": "Radiokolleg",
+    "topics": [
+      "Die Lesekrise (1) \"Superkraft\" Lesen"
+    ],
+    "meta_info": [
+      "Gestaltung: Julia Reuter, Hannah Balber, Richard Brem, Daniela Derntl, Tim Felchlin, Eszter Hollosi, Sarah Kriesche, Wolfgang Ritschl, Barbara Volfing"
+    ],
+    "description": "Die Lesekrise (1) \"Superkraft\" Lesen. Gestaltung: Julia Reuter, Hannah Balber, Richard Brem, Daniela Derntl, Tim Felchlin, Eszter Hollosi, Sarah Kriesche, Wolfgang Ritschl, Barbara Volfing",
+    "link": "https://oe1.orf.at/radiokollegwh",
+    "pub_date": "Mon, 28 Dec 2026 21:08:00 +0000",
+    "pub_date_iso": "2026-12-28T21:08:00+00:00",
+    "date_key": "2026-12-28",
+    "time_str": "22:08 – 23:00 Uhr"
+  },
+  {
+    "guid": "oe1-253539",
+    "title": "Dimensionen: Österreichs Industrie im Umbruch (1) – Konturen einer Krise",
+    "show_name": "Dimensionen",
+    "topics": [
+      "Konturen einer Krise"
+    ],
+    "meta_info": [],
+    "description": "Die europäische Industrie macht mit Krisenmeldungen von sich reden. Stellenabbau bei Volkswagen und anderen Autobauern hält Deutschland in Atem. Ist die Situation in Österreich ähnlich dramatisch? Warum schließen Betriebe wie das steirische ZF oder das niederösterreichischen ZKW? Liegt es an der Abwanderung nach Osteuropa, an der Konkurrenz aus China, oder an ungeschickter Planung? Oder ist die Krise gar nicht so drastisch wie Medien sie darstellen? Wenn Unternehmen Marktnischen bespielen, können Geschäftsmodelle auch die angespannte Konjunkturlage überstehen. Gestaltung: Lucia Steinwender",
+    "link": "https://oe1.orf.at/dimensionen",
+    "pub_date": "Mon, 28 Dec 2026 18:05:00 +0000",
+    "pub_date_iso": "2026-12-28T18:05:00+00:00",
+    "date_key": "2026-12-28",
+    "time_str": "19:05 – 19:30 Uhr"
+  },
+  {
+    "guid": "oe1-253536",
+    "title": "Journal-Panorama: Jung, keine Schule, keine Lehre, kein Job – Initiativen für Junge ohne Ausbildung oder Job",
+    "show_name": "Journal-Panorama",
+    "topics": [
+      "Initiativen für Junge ohne Ausbildung oder Job"
+    ],
+    "meta_info": [],
+    "description": "In Österreich leben 122.000 junge Menschen zwischen 15 und 25 Jahren, die weder in Ausbildung sind noch einen Job haben. Das entspricht fast 13 Prozent dieser Altersgruppe. Man nennt diese jungen Leute NEETs - ein Akronym des aus Großbritannien stammenden Begriffs \"Not In Education, Employment Or Training\". NEETS gehen also keiner geregelten Arbeit nach, machen keine Lehre oder Ausbildung und besuchen keine Schule. Betroffen sind sowohl junge Frauen als auch junge Männer - zu etwa gleichen Teilen. Mehr als die Hälfte derer, die weder im Bildungssystem noch im Erwerbsleben integriert sind, haben Migrationshintergrund. Jede oder jeder vierte Betroffene hat zudem eine psychische oder physische Beeinträchtigung. Je länger die Auszeit dauert, desto schwieriger wird ein Wiedereinstieg in ein \"normales\" Leben - verschiedene Initiativen versuchen deshalb, NEETS zu motivieren und zu unterstützen. Diese Sendung wurde Mitte Dezember in der Kategorie Radio mit dem \"Journalismuspreis von unten\" ausgezeichnet, der respektvolle Armutsberichterstattung würdigt. Sie wurde im Juni 2026 erstmals ausgestrahlt. Gestaltung: Ursula Theiretzbacher",
+    "link": "https://oe1.orf.at/journalpanorama",
+    "pub_date": "Mon, 28 Dec 2026 17:25:00 +0000",
+    "pub_date_iso": "2026-12-28T17:25:00+00:00",
+    "date_key": "2026-12-28",
+    "time_str": "18:25 – 18:55 Uhr"
+  },
+  {
+    "guid": "oe1-253530",
+    "title": "Science Arena: Wer hört schon auf uns? Die Zukunft des Expertentums – Die Science Show mit Professor Haidinger",
+    "show_name": "Science Arena",
+    "topics": [
+      "Die Science Show mit Professor Haidinger"
+    ],
+    "meta_info": [],
+    "description": "\".. sagen Experten.\" wird gerne als unschlagbare Redewendung hinter Behauptungen gestellt. Aber entspricht das auch immer den Tatsachen? Wer ist überhaupt Experte/Expertin? Kann man jeden Quatsch mit dem Zusatz \".sagen Experten\" gegen Kritik immunisieren? Oder werden ganz im Gegenteil wichtige abweichende Meinungen vom Mainstream zu oft einfach abgetan? Wie unterscheidet man falsche Propheten von echten Wissenschaftlern und -ganz wichtig- wer hört dann auf die echten Experten in Politik, Medien und Gesellschaft? In der Science Show sind bei Martin Haidinger Menschen mit garantiert echter wissenschaftlicher Expertise zu Gast: Eva Preinfalk (Wegener Center für Klima und Globalen Wandel der Universität Graz), Wolfgang Mazal (Arbeits- und Sozialrechtler und Präsident des Österreichisches Instituts für Familienforschung) und Martin Polaschek (Professor für Rechtsgeschichte, ehemaliger Rektor der Universität Graz und Ex-Wissenschaftsminister). Bald wissen wir mehr.",
+    "link": "https://oe1.orf.at/sciencearena",
+    "pub_date": "Mon, 28 Dec 2026 15:05:00 +0000",
+    "pub_date_iso": "2026-12-28T15:05:00+00:00",
+    "date_key": "2026-12-28",
+    "time_str": "16:05 – 17:00 Uhr"
+  },
+  {
+    "guid": "oe1-253527",
+    "title": "Moment: Allein leben - und die Folgen im Alltag",
+    "show_name": "Moment",
+    "topics": [],
+    "meta_info": [],
+    "description": "Verschiedene Lebensentwürfe, ein Thema: allein leben und alles, was dazugehört. Eine 57-Jährige liebt es, mitten in der Nacht kochen zu können, ohne sich erklären zu müssen. Ein 43-jähriger Installateur mag es, die Klotüre nicht schließen zu müssen. Eine 26-jährige Kellnerin freut sich darüber, zum ersten Mal nicht in einer WG, sondern alleine zu leben. Teil eins des dreiteiligen Themenschwerpunktes \"Alleinsein. Ein Zustand und seine Folgen\". Eine Wiederholung von Dezember 2025.",
+    "link": "https://oe1.orf.at/moment",
+    "pub_date": "Mon, 28 Dec 2026 14:30:00 +0000",
+    "pub_date_iso": "2026-12-28T14:30:00+00:00",
+    "date_key": "2026-12-28",
+    "time_str": "15:30 – 15:55 Uhr"
+  },
+  {
+    "guid": "oe1-253523",
+    "title": "Punkt eins: Was ist christlich? – Nachdenken über die Grundlagen eines Begriffes und einer Lebensweise",
+    "show_name": "Punkt eins",
+    "topics": [
+      "Nachdenken über die Grundlagen eines Begriffes und einer Lebensweise"
+    ],
+    "meta_info": [
+      "Gäste: Univ.-Prof. Dr. Ulrich Körtner, em. Professor am Institut für Systematische Theologie und Religionswissenschaft an der Universität Wien; Univ.-Prof. Dr. Regina Polak, Professorin und stellvertretende Leiterin des Instituts für Praktische Theologie an der Universität Wien. Moderation: Andreas Obrecht. Anrufe kostenlos aus ganz Österreich unter 0800 22 69 79 | E-Mails an punkteins(at)orf.at"
+    ],
+    "description": "Heute werden häufig identitätspolitische Zuweisungen getroffen, auch um Politik zu machen oder auf besondere Eigenschaften, aber auch mögliche Gefahren hinzuweisen oder Ängste zu schüren. So ist oft von der muslimischen oder auch jüdischen Lebensweise die Rede. Aber was ist eigentlich die christliche Lebensweise? Jahrhundertelang hat sich das kulturelle Selbstverständnis in Europa auf das Christentum berufen, den Glauben an den und die Lehre von dem einen Gott, von dessen Sohn, von der Dreifaltigkeit, dem Kreuzestod, der Auferstehung auf Basis der Heiligen Schrift, vor allem des Neuen Testamentes. Neben kirchlich institutionellen moralischen Geboten und Verboten hat sich die christliche Lebensweise auch an Normen und ethischen Grundlagen orientiert, die je individuell aus der Heiligen Schrift ableitbar waren. Der allgemein verbindliche Charakter des Christ-Seins hat sich aus der Summe der Übereinstimmungen und Zuschreibungen ergeben, die für Europa - früher Abendland - auch in Abgrenzung zu anderen Gesellschaften und Religionen konstitutiv waren. Was ist heute aus dem Christ-Sein, aus der christlichen Lebensweise geworden - in einer stark diversifizierten multikulturellen Gesellschaft, deren sinnstiftende und Gemeinschaft konstituierende Basis nicht mehr die Religion, sondern die staatliche Gesetzgebung ist? In einer solchen Zeit taucht dann diesseits und jenseits des Atlantiks \"christlich\" - wieder - als politischer Kampfbegriff zumeist reaktionärer und fundamentalistischer Gruppen auf. Obgleich das Christentum heute in überwiegender Mehrzahl von Menschen aus \"nicht-weißen\" und wenig industrialisierten Ländern getragen wird, steht \"christlich\" dann synonym für die reine weiße Identität und deren angebliche kulturelle Superiorität. Was heißt christlich heute und macht es überhaupt Sinn, den Begriff verorten, festlegen zu wollen? Was verbindet heute das römisch-katholische, evangelische, protestantische, orthodoxe, anglikanische oder freikirchliche Christentum? Wo liegt deren kleinster gemeinsamer Nenner? Welche christlich konnotierten Werte - wie Nächstenliebe, Barmherzigkeit, Demut, Vergebung oder Gerechtigkeit - haben sich nach der Trennung von Staat und Kirche säkularisiert und sind zu prägenden ethischen Grundlagen unserer Kultur und Gesetzgebung geworden? Wie muss ein Mensch heute sein, an was muss er glauben um sich selbst als christlich bezeichnen zu können? Wird die christliche Botschaft des Weihnachtsfestes, das in den reichen Ländern zu einem kommerziellen Jahreshöhepunkt geworden ist, überhaupt noch verstanden? Warum wird \"christlich\" zunehmend wieder als Kampfbegriff zur Ausgrenzung anderer Religionen und gesellschaftlicher Gruppen missbraucht? Zu Gast bei Andreas Obrecht ist die römisch-katholische Theologin Regina Polak, Universitätsprofessorin am Institut für Praktische Theologie an der Universität Wien und - gemeinsam mit anderen - Projektleiterin der Studie \"Was glaubt Österreich\", die 2025 publiziert wurde. Sie stellt sich die Frage, was es bedeutet, wenn die überwiegende Mehrheit der Befragten Österreich als ein \"christliches Land\" bezeichnet, obgleich die christliche Lebensweise stark im Rückgang begriffen ist. Der emeritierte Universitätsprofessor Ulrich Körtner vom Institut für Systematische Theologie und Religionswissenschaft an der Universität Wien macht sich in mehreren aktuellen publizistischen Beiträgen Gedanken über das christliche Verständnis von Schenken und Beschenkt-Werden und damit über die Veränderung des Weihnachtsfestes, deren eigentlicher Sinn zusehends abhandenkommt. Wie immer freut sich die Punkt eins-Redaktion über Ihre Teilnahme an der Sendung, telefonisch unter 0800 22 69 79 oder unter punkteins(at)orf.at.",
+    "link": "https://oe1.orf.at/punkteins",
+    "pub_date": "Mon, 28 Dec 2026 12:00:00 +0000",
+    "pub_date_iso": "2026-12-28T12:00:00+00:00",
+    "date_key": "2026-12-28",
+    "time_str": "13:00 – 13:55 Uhr"
+  },
+  {
+    "guid": "oe1-253519",
+    "title": "Radiogeschichten: Die Magie des arktischen Lichtes",
+    "show_name": "Radiogeschichten",
+    "topics": [
+      "\"Im Licht der Lofoten\" von Sophie Van der Linden. Aus dem Französischen von Valerie Schneider. Es liest Michou Friesz."
+    ],
+    "meta_info": [],
+    "description": "Mehrere Winter verbrachte die schwedische Malerin Anna Boberg allein auf den Lofoten. 1864 geboren hatte sie es schwer, aus dem Schatten ihres Mannes Ferdinand zu treten, eines prominenten Architekten. Heute schätzt man die 1935 verstorbene Malerin als Wegbereiterin der modernen Kunst. Sophie Van der Linden setzt ihr nun ein feinnerviges literarisches Denkmal. In jenem Winter, den der Roman einfängt, hat Anna ihren 70. Geburtstag vor Augen und fürchtet, dass ihr nicht mehr viel Zeit bleibt. Als Assistentin ihres Mannes hat sie dereinst Textilien entworfen und mit Porzellanmanufakturen zusammengearbeitet. Erst mit vierzig gab sie dem Drängen ihrer inneren Stimme nach und begann als Autodidaktin intensiver und ohne Auftrag zu malen. Ihre Gemälde bescherten ihr in Frankreich und Italien einiges an Zuspruch. In ihrer Heimat aber fehlt ihr jene Anerkennung, die sie sich wünscht. Das muss sich nun ändern, so ihr Vorsatz in jenen Monaten, da sie auf den Lofoten auf Inspirationen hofft. Es ist eine anstrengende Reise von Stockholm über Oslo bis nach Svolvær auf den Lofoten, wo Ich-Erzählerin Anna jeden Winter in ihrer einfachen Hütte unterschlüpft. Für die Freiheit, sich ohne Rücksicht auf andere dem Malen zu überlassen, nimmt sie einiges in Kauf: die Trennung von ihrem Mann, mit dem sie durch Briefe in Verbindung steht, das Alleinsein und die Kälte, wenn Orkane über die Inseln jagen und Schnee und Eis bei den Fenstern hereinkriechen. Anna erduldet alle Unannehmlichkeiten, um ihrem Ziel näher zu rücken: umgeben von Bergen und Meer in ihrer Kunst aufzugehen. Auf den Lofoten möchte sie ein Gemälde verwirklichen, das als Höhepunkt ihres Ouvres Publikum und Kritik überraschen soll. In den \"Radiogeschichten\" begleitet man Anna Boberg mit ihrem Malzeug und folgt ihren Erinnerungen. Sophie Van der Linden, 1973 in Paris geboren, stieß auf ein Gemälde, das sie sogleich faszinierte: Das Bild \"Berge. Studie aus Nordnorwegen\" der schwedischen Malerin Anna Boberg. Sie begann, sich mit dem Leben der Künstlerin zu beschäftigen. Sophie Van der Linden, die in ihrer Heimat eine anerkannte Literaturkritikerin und Schriftstellerin ist, nimmt uns darin mit auf die norwegische Inselgruppe der Lofoten, wo die Winter lang und die Einsamkeit groß sind. \"Im Licht der Lofoten\" stand auf der Shortlist für den Prix Orange du Livre. Gestaltung: Edith Vukan",
+    "link": "https://oe1.orf.at/radiogeschichten",
+    "pub_date": "Mon, 28 Dec 2026 10:05:00 +0000",
+    "pub_date_iso": "2026-12-28T10:05:00+00:00",
+    "date_key": "2026-12-28",
+    "time_str": "11:05 – 11:25 Uhr"
+  },
+  {
+    "guid": "oe1-253513",
+    "title": "Radiokolleg: Ist das Lesen in der Krise? (1) – \"Superkraft\" Lesen",
+    "show_name": "Radiokolleg",
+    "topics": [
+      "\"Superkraft\" Lesen"
+    ],
+    "meta_info": [],
+    "description": "Im Lauf der Zeit haben Kulturpessimisten das Lesen immer wieder für tot erklärt, sei es bei der Einführung von Radio, von Film und Fernsehen, von Internet oder von E-Books. Doch aktuell scheint es tatsächlich so, als ob die Fähigkeit, sinnerfassend lesen zu können, abnimmt. Ein Erklärungsversuch der aktuellen PISA- und PIAAC-Studien Aus der aktuellen PISA-Studie geht hervor, dass hierzulande 28 Prozent der 15- bis 16-Jährigen als Leistungsschwach im Lesen gelten; und laut der ebenfalls von der OECD in Auftrag gegebenen PIAAC-Studie 2025, in der die Grundkompetenzen von Erwachsenen getestet werden, sind 29 Prozent der Österreicher im Alter zwischen 16 und 65 Jahren nicht in der Lage, einfache Texte sinnerfassend zu lesen. Es gibt einige Ursachen für die Ergebnisse beider Studien, für die eine differenzierte Betrachtung notwendig ist. - Gestaltung: Julia Reuter Das lesende Gehirn Als die Evolution unser Gehirn zusammenbaute, standen noch keine Romane im Regal. Es ging viel mehr um das blitzschnelle Erkennen von Gesichtern - nach Freund, Feind, oder Säbelzahntiger. Und genau dieses Areal kapern wir heute, um Buchstaben zu entschlüsseln. Beim Lesen bilden sich in unserem Gehirn Netzwerke von Neuronen, die sowohl umgebaut als auch wieder abgebaut werden können. Wie bei einem Muskel gehört Lesen regelmäßig trainiert. - Gestaltung: Daniela Derntl Lesen fördern In Österreich gibt es zahlreiche Initiativen und Maßnahmen für Leseförderung. Eine private ist der gemeinnützige Verein \"Literaturbagage\" in Wien. Die Mitglieder sind zwischen sieben und 18 Jahre alt und treffen sich alle zwei Wochen im Literaturhaus Wien, um über aktuelle Kinder- und Jugendbücher zu diskutieren und diese zu bewerten. - Gestaltung: Julia Reuter Der Klang des Lesens Schauspielerinnen und Schauspieler sind professionelle Lesende, und das mit einem besonderen Auftrag: Die Gedanken eines anderen Menschen sollen zu eigenen werden, das Gelesene sich in Sprache, in Bewegung, in Handlung verwandeln. Was macht intensive Textbeschäftigung mit der eigenen Lesefähigkeit? - Gestaltung: Eszter Hollosi",
+    "link": "https://oe1.orf.at/radiokolleg",
+    "pub_date": "Mon, 28 Dec 2026 08:05:00 +0000",
+    "pub_date_iso": "2026-12-28T08:05:00+00:00",
+    "date_key": "2026-12-28",
+    "time_str": "09:05 – 10:00 Uhr"
+  },
+  {
+    "guid": "oe1-253506",
+    "title": "Gedanken für den Tag: \"... ein kapellenloser Glaube, der leise seine Wunder tut\"",
+    "show_name": "Gedanken für den Tag",
+    "topics": [
+      "Cornelius Hell, Literaturkritiker und Übersetzer, zum 100. Todestag von Rainer Maria Rilke"
+    ],
+    "meta_info": [],
+    "description": "\"Die Straße war plötzlich verschwunden, die politischen Systeme hatten sich verflüchtigt, der Tag stand über der Zeit, ich berührte die Ewigkeit, die Poesie erwachte.\" Mit diesen Worten beschreibt der polnische Lyriker Adam Zagajewski den Augenblick, als er noch als Gymnasiast den Anfang der \"Duineser Elegien\" von Rainer Maria Rilke las. Und er ist nicht der Einzige, der durch Rilkes Poesie aus seinem Alltag hinauskatapultiert wurde. Zagajewski sagt auch, was Rilkes Poesie möglich macht: \"Augenblicke der Ekstase ., Momente des Staunens, Stunden mystischer Existenz außerhalb der Wirklichkeit, Tage ohne Eile, die süße Langsamkeit des Lesens und Nachdenkens.\" Aber Rilkes Poesie kann einen auch treffen wie ein Blitz, kann einbrechen in die alltäglichen Phrasen und Bilder, und dann ist es vorbei mit der Ruhe, denn plötzlich steht alles in Frage, erscheint das Allereinfachste in einem unbekannten Licht. So etwas kann nur große Kunst auslösen, und Rilke selbst hat die Unausweichlichkeit eines Kunstwerks in einem seiner bekanntesten Gedichte ins Bild gesetzt. Es heißt \"Archaischer Torso Apollos\" und eröffnet den zweiten, den \"anderen Teil\" seiner \"Neuen Gedichte\", der dem Bildhauer August Rodin gewidmet ist, dessen Sekretär Rilke für einige Jahre war. Mit einem an Rodin geschulten Blick lässt Rilke den Torso Apollos entstehen. \"Wir kannten nicht sein unerhörtes Haupt, / darin die Augenäpfel reiften. Aber / sein Torso glüht noch wie ein Kandelaber\", lauten die ersten drei Zeilen, und das Glühen, Glänzen, Blenden und Flimmern zieht sich durch das ganze Gedicht und mündet in die Aussage: \"denn da ist keine Stelle, / die dich nicht sieht.\" Und darauf folgt der Schlusssatz, dessen unmittelbare Evidenz durch nichts begründet wird, aber einen unvermittelt anspringt: \"Du musst dein Leben ändern.\" Ekstase und Staunen - Rilkes Gedicht spricht nicht darüber, sondern löst es aus wie kein anderes, das ich kenne.",
+    "link": "https://oe1.orf.at/gedankenfuerdentag",
+    "pub_date": "Mon, 28 Dec 2026 05:57:00 +0000",
+    "pub_date_iso": "2026-12-28T05:57:00+00:00",
+    "date_key": "2026-12-28",
+    "time_str": "06:57 – 07:00 Uhr"
+  },
+  {
     "guid": "oe1-253479",
     "title": "Diagonal: Diagonal Stadtporträt Montreal",
     "show_name": "Diagonal",
