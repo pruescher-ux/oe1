@@ -1,10 +1,10 @@
 {
-  "updated_utc": "31.12.2026 um 22:31",
-  "today_date": "2026-12-31",
-  "cutoff_date": "2026-12-02",
+  "updated_utc": "01.01.2027 um 13:28",
+  "today_date": "2027-01-01",
+  "cutoff_date": "2026-12-03",
   "cutoff_days": 30,
-  "total_items": 717,
-  "total_archived": 482,
+  "total_items": 718,
+  "total_archived": 496,
   "shows": [
     "#doublecheck - das Ö1 Medienmagazin",
     "Ambiente - von der Kunst des Reisens",
@@ -33,11 +33,24 @@
   ],
   "months": [
     {
+      "month": "2027-01",
+      "label": "Jänner 2027",
+      "year": 2027,
+      "count": 1,
+      "archived_count": 0,
+      "file": "archive/2027-01.json",
+      "page": "archiv/2027-01.html",
+      "date_from": "2027-01-01",
+      "date_to": "2027-01-01",
+      "is_fully_archived": false,
+      "is_current_only": true
+    },
+    {
       "month": "2026-12",
       "label": "Dezember 2026",
       "year": 2026,
       "count": 246,
-      "archived_count": 11,
+      "archived_count": 25,
       "file": "archive/2026-12.json",
       "page": "archiv/2026-12.html",
       "date_from": "2026-12-01",

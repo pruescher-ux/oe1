@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ö1 Archiv – Jänner 2027</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ö1 Monitor">
+  <meta name="theme-color" content="#c62828">
+  <link rel="alternate" type="application/rss+xml" title="Ö1 Themen RSS" href="../feed.xml">
+  <style>
+
+      :root {
+        --primary: #c62828;
+        --primary-light: #ffcdd2;
+        --primary-hover: #b71c1c;
+        --bg: #f7f8fa;
+        --card-bg: #ffffff;
+        --text: #1f2937;
+        --text-muted: #6b7280;
+        --border: #e5e7eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 0;
+        line-height: 1.55;
+      }
+      header {
+        background: #ffffff;
+        border-bottom: 2px solid var(--primary);
+        padding: 20px 20px 14px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      }
+      .header-content {
+        max-width: 950px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .header-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .brand-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        flex-shrink: 0;
+      }
+      h1 { margin: 0; font-size: 1.5rem; color: var(--primary); font-weight: 700; }
+      .header-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .search-box {
+        padding: 7px 14px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        font-size: 0.88rem;
+        width: 220px;
+        outline: none;
+        transition: border 0.15s ease;
+      }
+      .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(198,40,40,0.15); }
+      .nav-badge, .rss-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav-badge {
+        background: #374151;
+        color: #ffffff;
+      }
+      .nav-badge:hover { background: #1f2937; }
+      .rss-badge {
+        background: #f57c00;
+        color: #ffffff;
+      }
+      .rss-badge:hover { background: #e65100; }
+      .controls-bar {
+        max-width: 950px;
+        margin: 14px auto 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .filter-group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .group-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+        margin-right: 4px;
+        min-width: 65px;
+      }
+      .pill {
+        background: #f3f4f6;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 4px 11px;
+        font-size: 0.82rem;
+        cursor: pointer;
+        color: #4b5563;
+        user-select: none;
+        transition: all 0.15s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-family: inherit;
+      }
+      .pill:hover { background: #e5e7eb; }
+      .pill.active {
+        background: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary);
+        font-weight: 600;
+      }
+      .month-pill.active {
+        background: #2563eb;
+        border-color: #2563eb;
+      }
+      .toggle-older-pill.active {
+        background: #0f766e;
+        border-color: #0f766e;
+        color: #ffffff;
+      }
+      .show-pills, .month-pills {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .filter-select {
+        padding: 6px 32px 6px 12px;
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: var(--text);
+        background-color: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        outline: none;
+        appearance: none;
+        -webkit-appearance: none;
+        cursor: pointer;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236b7280'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 8px center;
+        background-size: 18px;
+      }
+      .filter-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(198,40,40,0.15);
+      }
+      .show-select-wrapper {
+        display: none;
+        position: relative;
+        flex: 1;
+        max-width: 340px;
+      }
+      .show-select {
+        width: 100%;
+      }
+      .stats-bar {
+        max-width: 950px;
+        margin: 14px auto 0;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .expand-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .text-btn {
+        background: none;
+        border: none;
+        color: var(--primary);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 2px 4px;
+        text-decoration: underline;
+        font-family: inherit;
+      }
+      .text-btn:hover { color: var(--primary-hover); }
+      .sep { color: #d1d5db; font-size: 0.75rem; }
+      main {
+        max-width: 950px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      .archive-overview {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px 20px;
+        margin-bottom: 28px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      }
+      .archive-overview-title {
+        margin: 0 0 4px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #111827;
+      }
+      .archive-overview-sub {
+        margin: 0 0 14px;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+      .year-heading {
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--text-muted);
+        margin: 14px 0 8px;
+      }
+      .year-heading:first-of-type { margin-top: 6px; }
+      .months-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 10px;
+      }
+      .month-card {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 14px;
+        background: #f9fafb;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--text);
+        transition: all 0.15s ease;
+      }
+      .month-card:hover {
+        border-color: var(--primary);
+        background: #fff5f5;
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+      }
+      .month-card-title {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #111827;
+      }
+      .month-card-meta {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+      }
+      .status-tag {
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        white-space: nowrap;
+      }
+      .status-archived {
+        background: #e5e7eb;
+        color: #374151;
+      }
+      .status-mixed {
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+      .status-current {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .month-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding: 10px 14px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+      .month-nav-link {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--primary);
+        text-decoration: none;
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+      .month-nav-link:hover { background: #fef2f2; }
+      .month-nav-disabled {
+        font-size: 0.85rem;
+        color: #9ca3af;
+        padding: 4px 8px;
+      }
+      .day-section { margin-bottom: 36px; }
+      .day-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #d1d5db;
+        color: #111827;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .broadcast-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        transition: box-shadow 0.2s ease;
+      }
+      .broadcast-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+      .card-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+        flex-wrap: wrap;
+      }
+      .show-badge {
+        background: var(--primary-light);
+        color: #991b1b;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .broadcast-time {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+      }
+      .broadcast-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin: 4px 0 10px;
+        color: #111827;
+        line-height: 1.35;
+      }
+      .topics-list {
+        background: #f9fafb;
+        border-left: 3px solid var(--primary);
+        padding: 10px 14px 10px 24px;
+        margin: 12px 0;
+        border-radius: 0 6px 6px 0;
+      }
+      .topics-list strong {
+        display: block;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--primary);
+        margin-bottom: 6px;
+        margin-left: -10px;
+      }
+      .topics-list ul { margin: 0; padding-left: 0; list-style: none; }
+      .topics-list li {
+        font-size: 0.94rem;
+        margin-bottom: 6px;
+        position: relative;
+        padding-left: 14px;
+        color: #1f2937;
+      }
+      .topics-list li::before {
+        content: "•";
+        color: var(--primary);
+        font-weight: bold;
+        position: absolute;
+        left: 0;
+      }
+      .contributors {
+        font-size: 0.88rem;
+        color: #374151;
+        margin: 8px 0;
+        padding: 6px 12px;
+        background: #f3f4f6;
+        border-radius: 4px;
+      }
+      .description-text {
+        font-size: 0.92rem;
+        color: #4b5563;
+        margin-top: 8px;
+        line-height: 1.5;
+      }
+      .card-footer {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid #f3f4f6;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .oe1-link {
+        font-size: 0.84rem;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .oe1-link:hover { text-decoration: underline; }
+      .broadcast-details { margin-top: 8px; }
+      .details-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--primary);
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        border-radius: 6px;
+        padding: 5px 12px;
+        user-select: none;
+        transition: all 0.15s ease;
+        list-style: none;
+      }
+      .details-toggle::-webkit-details-marker,
+      .details-toggle::marker { display: none; }
+      .details-toggle:hover { background: #fee2e2; border-color: #f87171; }
+      .broadcast-details[open] .details-toggle {
+        background: #f3f4f6;
+        border-color: #d1d5db;
+        color: #4b5563;
+        margin-bottom: 12px;
+      }
+      .broadcast-details .toggle-label-open { display: none; }
+      .broadcast-details .toggle-label-closed { display: inline-flex; align-items: center; gap: 6px; }
+      .broadcast-details[open] .toggle-label-open { display: inline-flex; align-items: center; gap: 6px; }
+      .broadcast-details[open] .toggle-label-closed { display: none; }
+      .details-body { animation: fadeIn 0.15s ease-in-out; }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .no-results, .loading-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: var(--text-muted);
+        font-size: 1rem;
+      }
+      .no-results { display: none; }
+      footer {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        border-top: 1px solid var(--border);
+        background: #ffffff;
+      }
+      footer a { color: var(--primary); text-decoration: none; }
+      @media (max-width: 768px) {
+        header { padding: 12px 14px 10px; }
+        .brand-icon { width: 34px; height: 34px; }
+        h1 { font-size: 1.2rem; }
+        .header-sub { display: none; }
+        .header-content { gap: 8px; }
+        .header-actions { width: 100%; display: flex; gap: 6px; }
+        .search-box { flex: 1; min-width: 0; width: 100%; }
+        .nav-badge, .rss-badge { padding: 7px 10px; font-size: 0.78rem; flex-shrink: 0; }
+        .controls-bar { margin-top: 10px; gap: 8px; }
+        .show-filter-group { flex-wrap: nowrap; }
+        .show-pills { display: none !important; }
+        .show-select-wrapper { display: block !important; max-width: none; }
+        .month-pills { display: none !important; }
+        .broadcast-card { padding: 14px 14px; }
+        .broadcast-title { font-size: 1.05rem; }
+        .months-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="../archiv.html" class="header-brand">
+        <img src="../apple-touch-icon.png" class="brand-icon" alt="Ö1 Logo">
+        <div>
+          <h1>Ö1 Archiv: Jänner 2027</h1>
+          <div class="header-sub">1 gespeicherte Sendungsbeiträge</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Im Monat suchen..." oninput="applyFilters()">
+        <a href="../archiv.html" class="nav-badge" title="Zur Archiv-Übersicht">← Archiv</a>
+        <a href="../index.html" class="rss-badge" style="background:#c62828;" title="Zu den aktuellen 30 Tagen">Aktuell</a>
+      </div>
+    </div>
+    <div class="controls-bar">
+      <div class="filter-group show-filter-group">
+        <span class="group-label">Sendung:</span>
+        <div class="show-pills">
+          <button type="button" class="pill show-pill active" data-show="all" onclick="setShowFilter(this.dataset.show)">Alle Sendungen</button>
+          <button type="button" class="pill show-pill" data-show="Im Fokus - Religion und Ethik" onclick="setShowFilter(this.dataset.show)">Im Fokus - Religion und Ethik</button>
+        </div>
+        <div class="show-select-wrapper">
+          <select id="showSelect" class="filter-select show-select" onchange="setShowFilter(this.value)" aria-label="Sendung auswählen">
+            <option value="all">📻 Alle Sendungen (1)</option>
+            <option value="Im Fokus - Religion und Ethik">Im Fokus - Religion und Ethik (1)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <span id="counterText">Lade Beiträge...</span>
+      <div class="expand-actions">
+        <button type="button" class="text-btn" onclick="toggleAllDetails(true)">Alle aufklappen</button>
+        <span class="sep">•</span>
+        <button type="button" class="text-btn" onclick="toggleAllDetails(false)">Alle zuklappen</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <nav class="month-nav" aria-label="Monatsnavigation">
+      <a class="month-nav-link" href="2026-12.html">← Dezember 2026</a>
+      <select class="filter-select" aria-label="Anderen Monat öffnen" onchange="if(this.value) location.href=this.value;">
+        <option value="2027-01.html" selected>Jänner 2027 (1)</option>
+        <option value="2026-12.html">Dezember 2026 (246)</option>
+        <option value="2026-11.html">November 2026 (269)</option>
+        <option value="2026-10.html">Oktober 2026 (202)</option>
+      </select>
+      <span class="month-nav-disabled">Neuester Monat →</span>
+    </nav>
+    <div id="noResults" class="no-results">Keine passenden Sendungen für diese Auswahl gefunden.</div>
+    <section class="day-section" data-date="2027-01-01">
+      <h2 class="day-title">📅 Freitag, 01. Jänner 2027</h2>
+      <article class="broadcast-card" data-show="Im Fokus - Religion und Ethik" data-search="im fokus - religion und ethik   ">
+        <div class="card-meta">
+          <span class="show-badge">Im Fokus - Religion und Ethik</span>
+          <span class="broadcast-time">🕒 00:05 – 01:00 Uhr</span>
+        </div>
+        <h3 class="broadcast-title">Im Fokus - Religion und Ethik</h3>
+        <details class="broadcast-details">
+          <summary class="details-toggle">
+            <span class="toggle-label-closed">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Details &amp; Themen anzeigen
+            </span>
+            <span class="toggle-label-open">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+              Details verbergen
+            </span>
+          </summary>
+          <div class="details-body">
+            <div class="card-footer">
+              <a href="https://oe1.orf.at/imfokus_2" target="_blank" rel="noopener" class="oe1-link">Zur Sendung auf oe1.ORF.at ↗</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p>Aktualisiert: 01.01.2027 um 13:28 Uhr (UTC)</p>
+    <p><a href="../archiv.html">Zur Archiv-Übersicht</a> • <a href="../index.html">Aktuelle 30-Tage-Übersicht</a> • <a href="https://oe1.orf.at" target="_blank">oe1.ORF.at</a></p>
+  </footer>
+
+  <script>
+    let currentShow = 'all';
+    let previousSearch = '';
+    const monthLabel = "Jänner 2027";
+
+    function toggleAllDetails(open) {
+      document.querySelectorAll('.broadcast-card').forEach(card => {
+        if (card.style.display !== 'none') {
+          const details = card.querySelector('.broadcast-details');
+          if (details) details.open = open;
+        }
+      });
+    }
+
+    function setShowFilter(showName) {
+      currentShow = showName;
+      document.querySelectorAll('.show-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-show') === showName);
+      });
+      const select = document.getElementById('showSelect');
+      if (select && select.value !== showName) {
+        select.value = showName;
+      }
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const searchQuery = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const cards = document.querySelectorAll('.broadcast-card');
+      const sections = document.querySelectorAll('.day-section');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cardShow = card.getAttribute('data-show');
+        const cardSearch = card.getAttribute('data-search') || '';
+        const matchShow = (currentShow === 'all' || cardShow === currentShow);
+        const matchSearch = (!searchQuery || cardSearch.includes(searchQuery));
+        if (matchShow && matchSearch) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (searchQuery) {
+        cards.forEach(card => {
+          if (card.style.display !== 'none') {
+            const d = card.querySelector('.broadcast-details');
+            if (d) d.open = true;
+          }
+        });
+      } else if (previousSearch && !searchQuery) {
+        cards.forEach(card => {
+          const d = card.querySelector('.broadcast-details');
+          if (d) d.open = false;
+        });
+      }
+      previousSearch = searchQuery;
+
+      sections.forEach(sec => {
+        let hasVisible = false;
+        sec.querySelectorAll('.broadcast-card').forEach(c => {
+          if (c.style.display !== 'none') hasVisible = true;
+        });
+        sec.style.display = hasVisible ? 'block' : 'none';
+      });
+
+      const counter = document.getElementById('counterText');
+      if (counter) {
+        const showLabel = (currentShow === 'all') ? '' : ` • ${currentShow}`;
+        counter.innerText = `${visibleCount} Beiträge${showLabel} (${monthLabel})`;
+      }
+
+      const noRes = document.getElementById('noResults');
+      if (noRes) {
+        noRes.style.display = (visibleCount === 0) ? 'block' : 'none';
+      }
+    }
+
+    applyFilters();
+  </script>
+    
+</body>
+</html>
